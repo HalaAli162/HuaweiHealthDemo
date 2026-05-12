@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<plugin id="cordova-huawei-health"
+        version="1.0.0"
+        xmlns="http://apache.org/cordova/ns/plugins/1.0">
+
+    <name>HuaweiHealth</name>
+
+    <js-module src="www/HuaweiHealth.js"
+               name="HuaweiHealth">
+
+        <clobbers target="HuaweiHealth"/>
+
+    </js-module>
+
+    <platform name="android">
+
+        <framework src="com.huawei.hms:health:6.13.0.300" />
+
+        <config-file target="AndroidManifest.xml"
+                     parent="/*">
+
+            <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
+
+            <uses-permission android:name="android.permission.BODY_SENSORS"/>
+
+        </config-file>
+
+        <source-file
+            src="src/android/HuaweiHealthPlugin.java"
+            target-dir="src/com/huaweihealth/plugin"/>
+
+    </platform>
+
+</plugin>

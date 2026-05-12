@@ -1,0 +1,40 @@
+package com.huaweihealth.plugin;
+
+import org.apache.cordova.*;
+import org.json.JSONArray;
+
+public class HuaweiHealthPlugin extends CordovaPlugin {
+
+    @Override
+    public boolean execute(String action,
+                           JSONArray args,
+                           CallbackContext callbackContext) {
+
+        if (action.equals("login")) {
+
+            callbackContext.success("LOGIN_SUCCESS");
+
+            return true;
+        }
+
+        if (action.equals("requestPermissions")) {
+
+            callbackContext.success("PERMISSION_GRANTED");
+
+            return true;
+        }
+
+        if (action.equals("getTodaySteps")) {
+
+            int mockSteps = 8421;
+
+            callbackContext.success(
+                String.valueOf(mockSteps)
+            );
+
+            return true;
+        }
+
+        return false;
+    }
+}

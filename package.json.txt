@@ -1,0 +1,11 @@
+{
+  "name": "cordova-huawei-health",
+  "version": "1.0.0",
+  "description": "Huawei Health Plugin",
+  "cordova": {
+    "id": "cordova-huawei-health",
+    "platforms": [
+      "android"
+    ]
+  }
+}
